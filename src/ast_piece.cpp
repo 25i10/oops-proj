@@ -3,11 +3,12 @@
 
 Texture2D t_astPiece [4];
 
-AstPiece::AstPiece(int x, int y, int f, Vec2 _d):Destroyable(x,y){
+AstPiece::AstPiece(int x, int y, int f, Vec2 _d, bool hrd):Destroyable(x,y){
     dir = _d;
     frame = f;
     sprDims = sprScale * Vec2(t_astPiece[frame].width,t_astPiece[frame].height);
 
+    hard = hrd;
     active = true;
     spd = GetRandomValue(2,4);
 
@@ -42,7 +43,7 @@ void AstPiece::destroy(){
 
 
 void AstPiece::draw() const{    
-    //DrawTexturePro(t_AstPiece,(Rectangle){0,0,sprDims[0]/sprScale,sprDims[1]/sprScale},(Rectangle){pos[0],pos[1],sprDims[0],sprDims[1]},Vector2{sprDims[0]/sprScale,sprDims[1]/sprScale},GetTime()*spdRot*50*PI,WHITE);
-    if(active) DrawTexturePro(t_astPiece[frame],(Rectangle){0,0,sprDims[0]/sprScale,sprDims[1]/sprScale},(Rectangle){pos[0],pos[1],sprDims[0],sprDims[1]},Vector2{sprDims[0]/sprScale,sprDims[1]/sprScale},0,WHITE);
+    if(!hard) DrawTexturePro(t_astPiece[frame],(Rectangle){0,0,sprDims[0]/sprScale,sprDims[1]/sprScale},(Rectangle){pos[0],pos[1],sprDims[0],sprDims[1]},Vector2{sprDims[0]/sprScale,sprDims[1]/sprScale},0,WHITE);
+    else DrawTexturePro(t_astPiece[frame],(Rectangle){0,0,sprDims[0]/sprScale,sprDims[1]/sprScale},(Rectangle){pos[0],pos[1],sprDims[0],sprDims[1]},Vector2{sprDims[0]/sprScale,sprDims[1]/sprScale},0,GRAY);
     Entity::draw();
 }

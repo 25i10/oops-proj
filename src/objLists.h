@@ -61,6 +61,17 @@ public:
     void playerColl(Player &);
 };
 
+class waveController{
+private:
+    int t = 0;
+    int w = 0;
+    bool waveLatch = false;
+public:
+    void waveStep();
+    void reset();
+    int getWave() const;
+};
+
 
 extern int score;
 extern SmokeGen SM;

@@ -266,3 +266,199 @@ void destController::destroy(){
     }
     allDestroys.clear();
 }
+
+
+
+void waveController::waveStep(){
+    int p = 0;
+    switch (w){
+        case 0:
+        waveLatch = false;
+        if (t >= 40){
+            t = 0;
+            w = 1;
+        }
+        break;
+        
+        case 1:
+        {
+            if (t == 1)DC.getVec().push_back(new Asteroid(100+64*GetRandomValue(0,9),-40));
+            if (t == 140){
+                DC.getVec().push_back(new Asteroid(100+64*GetRandomValue(5,9),-40));
+                DC.getVec().push_back(new Asteroid(100+64*GetRandomValue(0,4),-40));
+                t++;
+                waveLatch = true;
+            }
+            if(DC.isEmpty() && t == 141) waveLatch = false;
+            if (t == 200){
+                t = 0;
+                w = 2;
+            }
+        }
+        break;
+
+        case 2:
+        {
+            if (t==1){
+                DC.getVec().push_back(new Asteroid(100+64*GetRandomValue(0,9),-40));
+                DC.getVec().push_back(new Asteroid(100+64*GetRandomValue(0,9),-50));
+                DC.getVec().push_back(new Asteroid(100+64*GetRandomValue(0,9),-50));
+            }
+            if (t == 200){
+                DC.getVec().push_back(new Asteroid(100+64*GetRandomValue(0,9),-40));
+                DC.getVec().push_back(new Asteroid(100+64*GetRandomValue(0,9),-50));
+                DC.getVec().push_back(new Asteroid(100+64*GetRandomValue(0,9),-45));
+                DC.getVec().push_back(new Asteroid(100+64*GetRandomValue(0,9),-50));
+                DC.getVec().push_back(new Asteroid(100+64*GetRandomValue(0,9),-55));
+                t++;
+                waveLatch = true;
+            }
+            if(DC.getSize() < 4 && t == 201) waveLatch = false;
+            if (t == 220){
+                for(int i = 1; i<9; i++) DC.getVec().push_back(new Asteroid(100+64*i,-55));
+                t++;
+                waveLatch = true;
+            }
+            if(DC.isEmpty() && t==221) waveLatch = false;
+            if (t ==320){
+                t = 0;
+                w = 3;
+            }
+        }
+        break;
+
+        case 3:
+        {
+            if(t == 1){
+                for(int i = 0; i<6; i++) DC.getVec().push_back(new Asteroid(100+64*i,-55));
+                t++;
+                waveLatch = true;
+            }
+            if(DC.getSize() < 5 && t==2) waveLatch = false;
+            
+            p = 30;
+            if(t == p){
+                for(int i = 5; i<10; i++) DC.getVec().push_back(new Asteroid(100+64*i,-55));
+                t++;
+                waveLatch = true;
+            }
+            if(DC.getSize() < 5 && t==p+1) waveLatch = false;
+
+            p += 30;
+            if(t == p){
+                for(int i = 3; i<7; i++) DC.getVec().push_back(new Asteroid(100+64*i,-55));
+                t++;
+                waveLatch = true;
+            }
+            if(DC.getSize() < 4 && t==p+1) waveLatch = false;
+            
+            p += 30;
+            if(t == p){
+                for(int i = 3; i<10; i++) DC.getVec().push_back(new Asteroid(100+64*i,-55));
+                t++;
+                waveLatch = true;
+            }
+            if(DC.getSize() < 4 && t==p+1) waveLatch = false;
+            
+            p += 30;
+            if(t == p){
+                for(int i = 2; i<8; i++) DC.getVec().push_back(new Asteroid(100+64*i,-55));
+                t++;
+                waveLatch = true;
+            }
+            if(DC.getSize() < 4 && t==p+1) waveLatch = false;
+            
+            p += 50;
+            if(t == p){
+                for(int i = 0; i<10; i++) DC.getVec().push_back(new Asteroid(100+64*i,-55,true));
+                t++;
+                waveLatch = true;
+            }
+            if(DC.isEmpty() && t==p+1) waveLatch = false;
+
+            p += 40;
+            if(t == p){
+                t = 0;
+                w = 4;
+            }
+        }
+        break;
+
+        case 4:
+        {
+            struct Local{
+                static void gen(){
+                    int x = GetRandomValue(0,2);
+                    int y = GetRandomValue(3,5);
+                    int z = GetRandomValue(6,7);
+                    int w = GetRandomValue(8,9);
+                    for(int i = 0; i<10; i++) {
+                        if (i == x || i==y || i == z || i == w) continue;
+                        DC.getVec().push_back(new Asteroid(100+64*i,-55,true));
+                    }
+                }
+
+                static void gen2(){
+                    int x = GetRandomValue(0,2);
+                    int y = GetRandomValue(3,5);
+                    int z = GetRandomValue(6,7);
+                    int w = GetRandomValue(8,9);
+                    for(int i = 0; i<10; i++) {
+                        if (i == x || i==y || i == z || i == w) continue;
+                        DC.getVec().push_back(new Asteroid(100+64*i,-55));
+                    }
+                }
+            };
+
+            p = 1;
+            if(t == p){
+                Local::gen2();
+            }
+
+            p += 200;
+            if(t == p){
+                Local::gen();
+            }
+
+            p += 200;
+            if(t == p){
+                Local::gen2();
+            }
+
+            p += 200;
+            if(t == p){
+                Local::gen();
+            }
+
+            p += 200;
+            if(t == p){
+                Local::gen2();
+                t++;
+                waveLatch = true;
+            }
+            if(DC.isEmpty() && t==p+1) waveLatch = false;
+            
+            p += 80;
+            if(t == p){
+                t = 0;
+                w = 5;
+            }
+        }
+        break;
+
+        default:
+        break;
+    }
+
+    if (!waveLatch) t++;
+}
+
+void waveController::reset(){
+    t = -10;
+    w = 0;
+    waveLatch = false;
+}
+
+int waveController::getWave() const{
+    return w;
+}

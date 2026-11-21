@@ -9,7 +9,7 @@ class Asteroid : public Destroyable {
 
 public:
 
-    Asteroid(int=0, int=0);
+    Asteroid(int=0, int=0, bool=false);
     ~Asteroid();
 
     void step() override;
@@ -19,6 +19,7 @@ public:
 
 private:
     int spdRot;
+    bool hard;
 };
 
 #endif

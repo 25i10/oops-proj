@@ -4,10 +4,11 @@
 
 Texture2D t_asteroid;
 
-Asteroid::Asteroid(int x, int y):Destroyable(x,y){
+Asteroid::Asteroid(int x, int y, bool hrd):Destroyable(x,y){
     sprDims = sprScale * Vec2(t_asteroid.width,t_asteroid.height);
     spdRot = GetRandomValue(1,6);
 
+    hard = hrd;
     active = true;
     spd = GetRandomValue(20,40);
 
@@ -31,15 +32,17 @@ void Asteroid::step(){
 }
 
 void Asteroid::hurt(){
-    score += 10;
-    destroy();
+    if(!hard){
+        score += 10;
+        destroy();
+    }
 }
 
 void Asteroid::destroy(){
-    DC.getVec().push_back(new AstPiece(pos[0],pos[1],0,dir.rotated( GetRandomValue(10,30)/100.0 )));
-    DC.getVec().push_back(new AstPiece(pos[0],pos[1],1,dir.rotated(-GetRandomValue(10,30)/100.0)));
-    DC.getVec().push_back(new AstPiece(pos[0],pos[1],2,dir.rotated(-GetRandomValue(70,100)/100.0)));
-    DC.getVec().push_back(new AstPiece(pos[0],pos[1],3,dir.rotated(GetRandomValue(70,100)/100.0)));
+    DC.getVec().push_back(new AstPiece(pos[0],pos[1],0,dir.rotated( GetRandomValue(10,30)/100.0 ),hard));
+    DC.getVec().push_back(new AstPiece(pos[0],pos[1],1,dir.rotated(-GetRandomValue(10,30)/100.0),hard));
+    DC.getVec().push_back(new AstPiece(pos[0],pos[1],2,dir.rotated(-GetRandomValue(70,100)/100.0),hard));
+    DC.getVec().push_back(new AstPiece(pos[0],pos[1],3,dir.rotated(GetRandomValue(70,100)/100.0),hard));
 
     Destroyable::destroy();
     SM.smokeBurst(pos[0],pos[1],1);
@@ -47,6 +50,7 @@ void Asteroid::destroy(){
 
 
 void Asteroid::draw() const{
-    if(active) DrawTexturePro(t_asteroid,(Rectangle){0,0,sprDims[0]/sprScale,sprDims[1]/sprScale},(Rectangle){pos[0],pos[1],sprDims[0],sprDims[1]},Vector2{sprDims[0]/sprScale,sprDims[1]/sprScale},GetTime()*spdRot*50*PI,WHITE);
+    if(!hard) DrawTexturePro(t_asteroid,(Rectangle){0,0,sprDims[0]/sprScale,sprDims[1]/sprScale},(Rectangle){pos[0],pos[1],sprDims[0],sprDims[1]},Vector2{sprDims[0]/sprScale,sprDims[1]/sprScale},GetTime()*spdRot*50*PI,WHITE);
+    if(hard) DrawTexturePro(t_asteroid,(Rectangle){0,0,sprDims[0]/sprScale,sprDims[1]/sprScale},(Rectangle){pos[0],pos[1],sprDims[0],sprDims[1]},Vector2{sprDims[0]/sprScale,sprDims[1]/sprScale},GetTime()*spdRot*50*PI,GRAY);
     Entity::draw();
 }

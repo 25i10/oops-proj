@@ -10,7 +10,7 @@ class AstPiece : public Destroyable {
 
 public:
 
-    AstPiece(int=0, int=0, int=0, Vec2=Vec2(0,0));
+    AstPiece(int=0, int=0, int=0, Vec2=Vec2(0,0), bool=0);
     ~AstPiece();
 
     void step() override;
@@ -20,6 +20,7 @@ public:
 
 private:
     int frame;
+    bool hard;
 };
 
 #endif

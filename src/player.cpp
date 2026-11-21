@@ -91,9 +91,9 @@ bool Player::collide(const Hitbox & e) const{
 void Player::draw() const{
     if(visible) DrawTextureEx(t_player,Vector2{pos[0] - sprDims[0]/2,pos[1]-sprDims[1]/2},0,sprScale,WHITE);
 
-    if(health >= 1) DrawTextureEx(t_heart,Vector2{800-64,900-64},0,1,WHITE);
-    if(health >= 2) DrawTextureEx(t_heart,Vector2{800-96,900-64},0,1,WHITE);
-    if(health >= 3) DrawTextureEx(t_heart,Vector2{800-128,900-64},0,1,WHITE);
+    for(float i = 0; i<health; i++){
+        DrawTextureEx(t_heart,Vector2{736-32*i,900-64},0,1,WHITE);
+    }
 
     Entity::draw();
 }
