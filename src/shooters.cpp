@@ -1,7 +1,7 @@
 #include "shooters.h"
 #include "objLists.h"
 
-Shooters::Shooters(int x, int y):Destroyable(x,-32){
+Shooters::Shooters(int x, int y):Destroyable(x,y){
     active = true;
 }
 

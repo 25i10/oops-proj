@@ -13,7 +13,8 @@ int highScore;
 enum class gameState{
     START,
     GAME,
-    LOSE
+    LOSE,
+    WIN
 };
 
 void dispTextFromOrigin(const char* text, int x, int y, int fSize, Color b){
@@ -116,7 +117,7 @@ int main()
             DrawText(TextFormat("Score : %i",score),0,0,20,WHITE);
             DrawText(TextFormat("Wave : %i",waveCon.getWave()),0,20,20,WHITE);
 
-
+            if(waveCon.won()) gs = gameState::WIN;
             break;
 
 
@@ -140,6 +141,31 @@ int main()
                 waveCon.reset();
                 p.reset();
             }            
+
+            break;
+
+            case gameState::WIN:
+            p.step();
+            starCon.gen();
+            starCon.step();
+
+            starCon.draw();
+            p.draw();
+            highScore = std::max(highScore,score);
+
+            dispTextFromOrigin("YOU WON",screenWidth/2,screenHeight/2 - 40,40,WHITE);
+            dispTextFromOrigin("Press R to play again",screenWidth/2,screenHeight/2+5,20,WHITE);
+            dispTextFromOrigin(TextFormat("Score : %i",score),screenWidth/2,screenHeight/2+30,20,WHITE);
+            dispTextFromOrigin(TextFormat("High Score : %i",highScore),screenWidth/2,screenHeight/2+55,20,WHITE);
+            if(IsKeyPressed(KEY_R)){
+                score = 0;
+
+                gs = gameState::GAME;
+                BC.destroy();
+                DC.destroy();
+                waveCon.reset();
+                p.reset();
+            }  
 
             break;
         }

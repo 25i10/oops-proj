@@ -3,7 +3,7 @@
 
 Texture2D t_shooter2;
 
-Follower::Follower(int x):Shooters(x,-32){
+Follower::Follower(int x, int y):Shooters(x,y){
     sprDims = sprScale * Vec2(t_shooter2.width,t_shooter2.height);
     minY = 64;
     maxShotTim = 60;

@@ -19,7 +19,7 @@ Player::~Player(){}
 
 void Player::reset(){
     pos = initPos;
-    health = 3;
+    health = 5;
     active = true;
 }
 

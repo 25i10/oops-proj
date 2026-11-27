@@ -27,7 +27,7 @@ private:
     int shotTim = 0;
     Vec2 initPos;
     bool active = true;
-    int health = 3;
+    int health = 5;
     int iTime = 0;
     bool visible = true;
 };

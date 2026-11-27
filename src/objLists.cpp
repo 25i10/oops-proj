@@ -446,11 +446,289 @@ void waveController::waveStep(){
         }
         break;
 
+        case 5:
+        {
+            p = 1;
+            if(t == p){
+                for(int i = 0; i<5; i++) DC.getVec().push_back(new BasicShot(100+128*i,(-16)*i-32));
+                repLatch = true;
+                t++;
+                rep = 80;
+                repTime = 150;
+            }
+
+            if(repLatch && t == p+1){
+                if(DC.shootCount() > 0){
+                    rep++;
+                    if(rep == repTime){
+                        rep = 0;
+                        DC.getVec().push_back(new Asteroid(100+64*(GetRandomValue(0,9)),-55));
+                    }
+                } else repLatch = false;
+            }
+
+            p += 180;
+            if(t == p){
+                for(int i = 0; i<5; i++) DC.getVec().push_back(new BasicShot(164+128*i,(-16)*(4-i)-32));
+                repLatch = true;
+                t++;
+                rep = 0;
+                repTime = 140;
+            }
+            if(repLatch && t == p+1){
+                if(DC.shootCount() > 0){
+                    rep++;
+                    if(rep == repTime){
+                        rep = 0;
+                        DC.getVec().push_back(new Asteroid(100+128*(GetRandomValue(0,4)),-55,true));
+                        DC.getVec().push_back(new Asteroid(164+128*(GetRandomValue(0,4)),-55,false));
+                    }
+                } else repLatch = false;
+            }
+
+            p += 20;
+            if(t == p){
+                t++;
+                waveLatch = true;
+            }
+            if(DC.isEmpty() && t==p+1) waveLatch = false;
+            
+            p += 100;
+            if(t == p){
+                t = 0;
+                w = 6;
+            }
+        }
+        break;
+
+        case 6:
+        {   
+            p=1;
+            if(t==p){
+                for(int i = 0; i<5; i++) DC.getVec().push_back(new Asteroid(100+128*i,-32));
+            }
+
+            p+=160;
+            if (t==p){
+                DC.getVec().push_back(new Follower(100+64*0,-32));
+                DC.getVec().push_back(new Follower(100+64*7,-40));
+                DC.getVec().push_back(new Follower(100+64*9,-48));
+                DC.getVec().push_back(new Follower(100+64*2,-56));
+            }
+
+            p+=80;
+            if(t==p){
+                DC.getVec().push_back(new BasicShot(100+64*4,-32));
+                DC.getVec().push_back(new BasicShot(100+64*5,-32-16));
+                repLatch = true;
+                t++;
+                rep = 0;
+                repTime = 100;
+            }
+
+            if(repLatch && t == p+1){
+                if(DC.shootCount() > 0){
+                    rep++;
+                    if(rep == repTime){
+                        rep = 0;
+                        DC.getVec().push_back(new Asteroid(100+64*(GetRandomValue(0,9)),-55));
+                    }
+                } else repLatch = false;
+            }
+
+            p += 160;
+            if (t==p){
+                for(int i = 0; i<10; i++) DC.getVec().push_back(new Asteroid(100+64*i,-32));
+
+                DC.getVec().push_back(new Follower(100+64*0,-64-16*GetRandomValue(0,5)));
+                DC.getVec().push_back(new Follower(100+64*1,-64-16*GetRandomValue(0,5)));
+                DC.getVec().push_back(new Follower(100+64*3,-64-16*GetRandomValue(0,5)));
+                DC.getVec().push_back(new Follower(100+64*6,-64-16*GetRandomValue(0,5)));
+                DC.getVec().push_back(new Follower(100+64*8,-64-16*GetRandomValue(0,5)));
+                DC.getVec().push_back(new Follower(100+64*9,-64-16*GetRandomValue(0,5)));
+
+                t++;
+                waveLatch = true;
+                repLatch = true;
+                rep = -50;
+                repTime = 80;
+            }
+            if(repLatch && t == p+1){
+                if(DC.shootCount() > 0){
+                    rep++;
+                    if(rep == repTime){
+                        rep = 0;
+                        DC.getVec().push_back(new Asteroid(100+64*(GetRandomValue(0,9)),-55));
+                    }
+                } else repLatch = false;
+            }
+
+            if(DC.isEmpty() && t==p+1) waveLatch = false;
+            
+            p += 100;
+            if(t == p){
+                t = 0;
+                w = 7;
+            }
+        }
+        break;
+
+        case 7:
+        {
+            struct Local{
+                static void gen2(){
+                    int x = GetRandomValue(0,1);
+                    int y = GetRandomValue(2,3);
+                    int z = GetRandomValue(4,5);
+                    int w = GetRandomValue(6,7);
+                    int v = GetRandomValue(8,9);
+                    for(int i = 0; i<10; i++) {
+                        if (i == x || i==y || i == z || i == w || i==v) continue;
+                        DC.getVec().push_back(new Asteroid(100+64*i,-55));
+                    }
+                }
+            };
+
+            p=1;
+            if(t==p){
+                Local::gen2();
+            }
+
+            p+=250;
+            if(t==p){
+                for(int i = 0; i<10; i++) DC.getVec().push_back(new Follower(100+64*i,(-16)*(9-i)-32));
+                repLatch = true;
+                t++;
+                rep = 100;
+                repTime = 180;
+            }
+            if(repLatch && t == p+1){
+                if(DC.shootCount() > 0){
+                    rep++;
+                    if(rep == repTime){
+                        rep = 0;
+                        DC.getVec().push_back(new Asteroid(100+64*GetRandomValue(0,4),-55));
+                        DC.getVec().push_back(new Asteroid(100+64*GetRandomValue(5,9),-55));
+                    }
+                } else repLatch = false;
+            }
+
+            p+=250;
+            if(t==p){
+                for(int i = 0; i<5; i++) DC.getVec().push_back(new Follower(100+128*i,(-16)*(4-i)-32));
+                repLatch = true;
+                waveLatch = true;
+                t++;
+                rep = 0;
+                repTime = 50;
+            }
+            if(repLatch && t == p+1){
+                if(DC.shootCount() > 0){
+                    rep++;
+                    if(rep == repTime){
+                        rep = 0;
+                        DC.getVec().push_back(new Asteroid(100+64*GetRandomValue(0,9),-55));
+                    }
+                } else repLatch = false;
+            }
+
+            if(DC.isEmpty() && t==p+1) waveLatch = false;
+            
+            p += 150;
+            if(t == p){
+                t = 0;
+                w = 8;
+            }
+        }
+        break;
+
+        case 8:
+        {
+            p=1;
+            if(t == p){
+                DC.getVec().push_back(new BasicShot(100+64*3,-32));
+                DC.getVec().push_back(new BasicShot(100+64*6,-32));
+                DC.getVec().push_back(new Follower(100+64*0,-32));
+                DC.getVec().push_back(new Follower(100+64*9,-32));
+                DC.getVec().push_back(new BasicShot(100+64*1,-32));
+                DC.getVec().push_back(new BasicShot(100+64*8,-32));
+                DC.getVec().push_back(new Asteroid(100+64*2,-32,true));
+                DC.getVec().push_back(new Asteroid(100+64*7,-32,true));
+            }
+
+            p+=80;
+            if(t==p){
+                DC.getVec().push_back(new BigShot(100+64*2));
+                DC.getVec().push_back(new BigShot(100+64*7));
+                waveLatch = true;
+                t++;
+            }
+            if(DC.shootCount() <=2 && t==p+1) waveLatch = false;
+
+            p+=30;
+            if(t==p){
+                DC.getVec().push_back(new Follower(100+64*9,-64));
+                DC.getVec().push_back(new BigShot(100+64*4));
+                DC.getVec().push_back(new BigShot(100+64*5));
+                DC.getVec().push_back(new Follower(100+64*3,-64));
+                repLatch = true;
+                waveLatch = true;
+                t++;
+                rep = 0;
+                repTime = 120;
+            }
+            if(repLatch && t == p+1){
+                if(DC.shootCount() > 0){
+                    rep++;
+                    if(rep == repTime){
+                        rep = 0;
+                        DC.getVec().push_back(new Asteroid(100+64*GetRandomValue(0,9),-55,true));
+                    }
+                } else repLatch = false;
+            }
+
+            if(DC.isEmpty() && t==p+1) waveLatch = false;
+            
+            p += 150;
+            if(t == p){
+                t = 0;
+                w = 9;
+            }
+        }
+        break;
+
+        case 9:
+            p=1;
+            if(t==p){
+                for(int i = 0; i<8; i+=2) DC.getVec().push_back(new BigShot(100+64*i));
+                for(int i = 0; i<10; i++) DC.getVec().push_back(new Asteroid(100+64*i,-55));
+                waveLatch = true;
+                t++;
+            }
+            if(DC.shootCount() <=1 && t==p+1) waveLatch = false;
+            p+=30;
+            if(t==p){
+                for(int i = 1; i<10; i+=2) DC.getVec().push_back(new BigShot(100+64*i));
+                waveLatch = true;
+                t++;
+            }
+
+            if(DC.isEmpty() && BC.getSize()==0 && t==p+1){
+                waveLatch = false;
+                w = 10;
+                t = 0;
+            }
+        break;
+
         default:
         break;
     }
 
-    if (!waveLatch) t++;
+    if (!waveLatch && !repLatch) t++;
+}
+
+bool waveController::won() const{
+    return w == 10;
 }
 
 void waveController::reset(){

@@ -10,7 +10,7 @@ class Follower : public Shooters {
 public:
     friend class Player;
 
-    Follower(int=0);
+    Follower(int=0, int=0);
     ~Follower();
 
     //void step() override;

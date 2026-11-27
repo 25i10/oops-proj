@@ -3,7 +3,7 @@
 
 Texture2D t_shooter1;
 
-BasicShot::BasicShot(int x):Shooters(x,-32){
+BasicShot::BasicShot(int x, int y):Shooters(x,y){
     sprDims = sprScale * Vec2(t_shooter1.width,t_shooter1.height);
     minY = 64;
     maxShotTim = 60;

@@ -10,7 +10,7 @@ class BasicShot : public Shooters {
 public:
     friend class Player;
 
-    BasicShot(int=0);
+    BasicShot(int=0, int=0);
     ~BasicShot();
 
     //void step() override;

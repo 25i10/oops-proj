@@ -64,12 +64,17 @@ public:
 class waveController{
 private:
     int t = 0;
-    int w = 0;
+    int w = 9;
     bool waveLatch = false;
+    bool repLatch = false;
+    
+    int repTime;
+    int rep;
 public:
     void waveStep();
     void reset();
     int getWave() const;
+    bool won() const;
 };
 
 
