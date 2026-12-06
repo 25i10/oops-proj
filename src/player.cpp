@@ -9,8 +9,8 @@ Player::Player(int x, int y):Entity(x,y,8),initPos(x,y){
     shot = false;
 
     //Hardcoded hitbox
-    Vec2 hDim(50,40);
-    h = Hitbox(pos[0]-hDim[0]/2, pos[1]-hDim[1]/2, hDim[0], hDim[1],0,10);
+    Vec2 hDim(40,30);
+    h = Hitbox(pos[0]-hDim[0]/2, pos[1]-hDim[1]/2, hDim[0], hDim[1],0,5);
 
     
 }

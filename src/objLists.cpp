@@ -415,22 +415,22 @@ void waveController::waveStep(){
                 Local::gen2();
             }
 
-            p += 200;
+            p += 240;
             if(t == p){
                 Local::gen();
             }
 
-            p += 200;
+            p += 240;
             if(t == p){
                 Local::gen2();
             }
 
-            p += 200;
+            p += 240;
             if(t == p){
                 Local::gen();
             }
 
-            p += 200;
+            p += 240;
             if(t == p){
                 Local::gen2();
                 t++;
@@ -454,7 +454,7 @@ void waveController::waveStep(){
                 repLatch = true;
                 t++;
                 rep = 80;
-                repTime = 150;
+                repTime = 190;
             }
 
             if(repLatch && t == p+1){
@@ -473,7 +473,7 @@ void waveController::waveStep(){
                 repLatch = true;
                 t++;
                 rep = 0;
-                repTime = 140;
+                repTime = 180;
             }
             if(repLatch && t == p+1){
                 if(DC.shootCount() > 0){
@@ -523,7 +523,7 @@ void waveController::waveStep(){
                 repLatch = true;
                 t++;
                 rep = 0;
-                repTime = 100;
+                repTime = 200;
             }
 
             if(repLatch && t == p+1){
@@ -551,7 +551,7 @@ void waveController::waveStep(){
                 waveLatch = true;
                 repLatch = true;
                 rep = -50;
-                repTime = 80;
+                repTime = 100;
             }
             if(repLatch && t == p+1){
                 if(DC.shootCount() > 0){
@@ -698,6 +698,7 @@ void waveController::waveStep(){
         break;
 
         case 9:
+        {
             p=1;
             if(t==p){
                 for(int i = 0; i<8; i+=2) DC.getVec().push_back(new BigShot(100+64*i));
@@ -718,6 +719,7 @@ void waveController::waveStep(){
                 w = 10;
                 t = 0;
             }
+        }
         break;
 
         default:
@@ -735,6 +737,7 @@ void waveController::reset(){
     t = -10;
     w = 0;
     waveLatch = false;
+    repLatch = false;
 }
 
 int waveController::getWave() const{
