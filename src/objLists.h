@@ -64,7 +64,7 @@ public:
 class waveController{
 private:
     int t = 0;
-    int w = 9;
+    int w = 0;
     bool waveLatch = false;
     bool repLatch = false;
     
